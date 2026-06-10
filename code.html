@@ -1,0 +1,563 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>VEDA | The Illusion of Modern Gastronomy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-on-surface": "#313030",
+            "primary-fixed-dim": "#e9c349",
+            "error": "#ffb4ab",
+            "tertiary": "#ffc293",
+            "surface-container-low": "#1c1b1b",
+            "on-tertiary-fixed": "#2f1500",
+            "secondary-fixed": "#83fba5",
+            "tertiary-fixed-dim": "#ffb77d",
+            "surface-container-high": "#2a2a2a",
+            "on-error": "#690005",
+            "on-primary-fixed-variant": "#574500",
+            "on-secondary-fixed-variant": "#005227",
+            "primary-fixed": "#ffe088",
+            "on-error-container": "#ffdad6",
+            "secondary-container": "#25a55a",
+            "on-surface-variant": "#d0c5af",
+            "inverse-surface": "#e5e2e1",
+            "on-secondary": "#003919",
+            "primary": "#f2ca50",
+            "on-surface": "#e5e2e1",
+            "inverse-primary": "#735c00",
+            "surface-dim": "#131313",
+            "surface-variant": "#353534",
+            "primary-container": "#d4af37",
+            "on-background": "#e5e2e1",
+            "surface-container": "#201f1f",
+            "error-container": "#93000a",
+            "surface-container-highest": "#353534",
+            "surface-tint": "#e9c349",
+            "surface-bright": "#393939",
+            "on-tertiary-container": "#6c3800",
+            "on-secondary-container": "#003115",
+            "surface-container-lowest": "#0e0e0e",
+            "on-secondary-fixed": "#00210c",
+            "secondary-fixed-dim": "#66dd8b",
+            "background": "#131313",
+            "outline-variant": "#4d4635",
+            "tertiary-fixed": "#ffdcc3",
+            "on-tertiary": "#4d2600"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-max": "1440px",
+            "margin-mobile": "24px",
+            "margin-desktop": "80px",
+            "unit": "8px",
+            "gutter": "24px",
+            "section-gap": "120px"
+          },
+          "fontFamily": {
+            "body-lg": ["Montserrat"],
+            "interactive-lg": ["Montserrat"],
+            "headline-md": ["Playfair Display"],
+            "body-md": ["Montserrat"],
+            "display-lg": ["Playfair Display"],
+            "display-lg-mobile": ["Playfair Display"],
+            "label-caps": ["Montserrat"],
+            "headline-lg": ["Playfair Display"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+            "interactive-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+            "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "display-lg-mobile": ["48px", {"lineHeight": "52px", "fontWeight": "700"}],
+            "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}],
+            "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { background-color: #000000; color: #e5e2e1; overflow-x: hidden; }
+    .glass { backdrop-filter: blur(20px); background: rgba(18, 18, 18, 0.6); border: 1px solid rgba(242, 202, 80, 0.1); }
+    .glass-dark { backdrop-filter: blur(12px); background: rgba(10, 10, 10, 0.7); }
+    
+    .neon-glow-emerald:hover { filter: drop-shadow(0 0 10px #66dd8b); color: #66dd8b; }
+    .neon-glow-gold:hover { filter: drop-shadow(0 0 15px rgba(242, 202, 80, 0.6)); }
+    
+    .btn-primary-custom { border: 2px solid #f2ca50; transition: all 0.3s ease; position: relative; overflow: hidden; }
+    .btn-primary-custom:hover { background-color: #f2ca50; color: #000000; box-shadow: 0 0 25px rgba(242, 202, 80, 0.7); }
+    
+    .btn-secondary-custom { border: 1px solid rgba(131, 251, 165, 0.3); transition: all 0.3s ease; }
+    .btn-secondary-custom:hover { background: rgba(131, 251, 165, 0.1); border-color: #83fba5; box-shadow: 0 0 20px rgba(131, 251, 165, 0.4); }
+
+    .obsidian-glass {
+      background: rgba(18, 18, 18, 0.75);
+      backdrop-filter: blur(16px);
+      border-left: 2px solid #d4af37;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    }
+    .obsidian-glass:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .reveal-on-scroll { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+    .reveal-on-scroll.active { opacity: 1; transform: translateY(0); }
+
+    .parallax-layer { transition: transform 0.1s ease-out; will-change: transform; }
+
+    webgl-shader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.8;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #000000; }
+    ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+
+    .hero-title { letter-spacing: -0.03em; }
+    .hero-subtitle { letter-spacing: 0.05em; }
+  </style>
+</head>
+<body class="font-body-md text-on-background">
+<!-- WebGL Shader Background -->
+<!-- STITCH_SHADER_START:ANIMATION_35 class="" -->
+<div class="" style="display:block;width:100%;height:100%;min-height:200px;">
+<canvas id="shader-canvas-ANIMATION_35" style="display:block;width:100%;height:100%" width="1280" height="640"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_35');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+varying vec2 v_texCoord;
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 mouse = u_mouse / u_resolution;
+    
+    // Create a fluid, smoky motion
+    float t = u_time * 0.4;
+    vec2 p = uv * 3.0 - 1.5;
+    
+    for(int i=1; i<4; i++) {
+        float fi = float(i);
+        p.x += 0.3 / fi * sin(fi * 3.0 * p.y + t + mouse.x * 2.0);
+        p.y += 0.3 / fi * cos(fi * 3.0 * p.x + t + mouse.y * 2.0);
+    }
+    
+    // Deep charcoal base
+    vec3 charcoal = vec3(0.07, 0.07, 0.07);
+    
+    // Neon Emerald Green pulse
+    vec3 emerald = vec3(0.31, 0.78, 0.47);
+    float glow = 0.5 + 0.5 * sin(t + length(p));
+    
+    // Combine for a mysterious, smoky effect
+    vec3 color = mix(charcoal, emerald * 0.2, 0.5 + 0.5 * sin(p.x + p.y));
+    color += emerald * 0.05 * glow;
+    
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_35 -->
+<!-- TopNavBar Navigation Shell -->
+<nav class="fixed top-0 left-0 w-full z-50 transition-all duration-500 border-b border-outline-variant/10">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-4 flex justify-between items-center">
+<div class="font-display-lg text-headline-md tracking-tighter text-primary neon-glow-gold cursor-pointer">Joda Cafeteria</div>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="font-interactive-lg text-interactive-lg text-primary border-b-2 border-primary pb-1" href="#">Experience</a>
+<a class="font-interactive-lg text-interactive-lg text-on-surface-variant hover:text-primary transition-colors duration-300 neon-glow-emerald" href="#">Menu</a>
+<a class="font-interactive-lg text-interactive-lg text-on-surface-variant hover:text-primary transition-colors duration-300 neon-glow-emerald" href="#">Gallery</a>
+<a class="font-interactive-lg text-interactive-lg text-on-surface-variant hover:text-primary transition-colors duration-300 neon-glow-emerald" href="#">Reservations</a>
+<a class="font-interactive-lg text-interactive-lg text-on-surface-variant hover:text-primary transition-colors duration-300 neon-glow-emerald" href="#">About</a>
+</div>
+<button class="btn-primary-custom px-6 py-2 font-label-caps uppercase text-primary">Book Now</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0 scale-110">
+<img alt="VEDA Hero Image" class="w-full h-full object-cover brightness-[0.3]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFqCMG8tbzbWMCnjnjKzcv1CJoWNNAnrno2vjIKWpNXG0MCq-BubC1mM7N6vfktWwmywCCefzncoHAtEYdd3INRFFrz1NcgiciUZTFywb7iAKg_aKVnV5bi8D63x6sGZciIQ2AHKiEY69sWELLw0BzpCxC-6G4v38RQMg80Y0_8UOwmAwjc-WaNxV93NjVtOhBLWnGLWVkbF71NAIfJ4byz826wkOCOPXUub5Eb9syYlhwjd4dGuPh4sxk3I8s1arnk89O8QmlE68">
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop parallax-layer" id="hero-content">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6 hero-title leading-none">
+        The Illusion of <br><span class="italic text-primary-fixed-dim drop-shadow-2xl">Modern Gastronomy</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10 hero-subtitle">
+        Where ancient culinary alchemy meets the pulse of the future. <br>A multi-sensory journey through the shadows of flavor.
+      </p>
+<div class="flex flex-col md:flex-row gap-6 justify-center">
+<button class="btn-primary-custom px-10 py-4 font-label-caps uppercase text-primary text-body-md tracking-widest">
+          Book a Table
+        </button>
+<button class="btn-secondary-custom px-10 py-4 font-label-caps uppercase text-secondary-fixed text-body-md tracking-widest">
+          Explore Menu
+        </button>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-primary text-4xl">keyboard_double_arrow_down</span>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+<div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-20">
+<div class="space-y-8 reveal-on-scroll active" data-aos="fade-right">
+<div class="flex items-center gap-4">
+<div class="h-px w-12 bg-primary"></div>
+<span class="font-label-caps text-primary uppercase tracking-widest">Culinary Alchemy</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg leading-tight">Tradition Reimagined in <br><span class="text-secondary">Emerald &amp; Charcoal</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          At VEDA, we dismantle the expectations of Indian cuisine. Using precision molecular techniques and rare botanical infusions, we craft dishes that are as visually arresting as they are profound in depth. 
+        </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          The experience transitions from daylight elegance to a high-octane lounge, where the boundary between dinner and nightlife dissolves into a rhythmic, emerald-lit haze.
+        </p>
+<a class="inline-flex items-center gap-3 font-interactive-lg text-primary hover:gap-5 transition-all neon-glow-emerald" href="#">
+            READ OUR STORY <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="relative group reveal-on-scroll active" style="transition-delay: 200ms;">
+<div class="absolute -top-10 -right-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-10 -left-10 w-48 h-48 bg-secondary/10 rounded-full blur-3xl"></div>
+<div class="glass-dark p-8 relative z-10 border border-outline-variant/20 overflow-hidden rounded-xl">
+<img class="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-1000" data-alt="A macro shot of a complex molecular dish at VEDA restaurant." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFLZrPZROpCTBgpJcJFQob8V5iHAfba9TvwZMF8DY-iBpyKAmDk_DGGnaHdIHDyCgqgwB5kiv8c572IfOQDzFA4or3sF6MOicB8gYpMs50sZoXAdmwLS74tZYfXYd3nEP0Uf2Q1-_BJTa0gr-xt6SAosRlp5Lhp9Z04O8ExUKw--0_lwVNsrSVHVVYPck2QxS-0-0FRsqiYAD-WeTeJcmMAdH52E7XTym5HDEnWajSeo7ATcBivvW0-swu8iqU56eA-tv5SV2fHXE">
+<div class="mt-8 grid grid-cols-2 gap-4">
+<div class="p-4 border border-outline-variant/20 bg-black/40">
+<span class="font-display-lg text-headline-lg text-primary block">01</span>
+<span class="font-label-caps text-on-surface-variant uppercase">Experimental</span>
+</div>
+<div class="p-4 border border-outline-variant/20 bg-black/40">
+<span class="font-display-lg text-headline-lg text-secondary block">02</span>
+<span class="font-label-caps text-on-surface-variant uppercase">Elegance</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Menu Section -->
+<section class="py-section-gap relative">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto relative z-10">
+<div class="text-center mb-16 reveal-on-scroll active">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">The Gastronomy Library</h2>
+<div class="flex justify-center gap-8 border-b border-outline-variant/20 pb-4">
+<button class="font-label-caps text-primary border-b-2 border-primary px-4 pb-4 neon-glow-gold">FOOD</button>
+<button class="font-label-caps text-on-surface-variant hover:text-primary transition-colors px-4 pb-4 neon-glow-emerald">DRINKS</button>
+<button class="font-label-caps text-on-surface-variant hover:text-primary transition-colors px-4 pb-4 neon-glow-emerald">DESSERTS</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Menu Item 1 -->
+<div class="obsidian-glass p-8 group relative overflow-hidden reveal-on-scroll active" style="transition-delay: 100ms;">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Black Truffle Kulcha</h3>
+<span class="font-label-caps text-primary">$28</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-8">Wild mushroom duxelles, charcoal-infused dough, shaved perigord truffle, gold leaf.</p>
+<div class="flex gap-2">
+<span class="px-2 py-1 border border-secondary text-[10px] font-label-caps text-secondary uppercase">Signature</span>
+<span class="px-2 py-1 border border-outline text-[10px] font-label-caps text-on-surface-variant uppercase">Vegan Opt</span>
+</div>
+<div class="absolute inset-0 bg-surface opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex items-center justify-center p-2">
+<img class="w-full h-full object-cover" data-alt="Close up shot of a gourmet Indian dish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTxkrPCYLIrMVZzUqpFvCjpRHZ4L3zsyb36j-p_1oV4n4QpSK99HFIgyY8tfrNOmHl6OXM0H74wb3Cn_yl1_0DH1wHgY3Yg1nOXud1XNOGW6AQFtM_34ORQBHqzm1plkU0zenVmiiZzMy58UQvrn40vJH22yBaMSol5exEx03EvtihfliyiYGvCy_LGei7WLCB2S0Vz-YVVkAMFmbuLJU6QI33IGXhMR-fwm2NAQDjzSBvKoevF_imE6uN4pwGhRjdhBSjSj96XYI">
+</div>
+</div>
+<!-- Menu Item 2 -->
+<div class="obsidian-glass p-8 group relative overflow-hidden reveal-on-scroll active" style="transition-delay: 200ms;">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Alchemy Tikka</h3>
+<span class="font-label-caps text-primary">$42</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-8">Slow-roasted organic chicken, nitro-frozen yogurt foam, electric orange dust, edible petals.</p>
+<div class="flex gap-2">
+<span class="px-2 py-1 border border-secondary text-[10px] font-label-caps text-secondary uppercase">Spicy</span>
+</div>
+<div class="absolute inset-0 bg-surface opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex items-center justify-center p-2">
+<img class="w-full h-full object-cover" data-alt="Molecular gastronomy creation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMx0RCKq9ajUB5nVv1oVAdkCsGaZCR3wY4mhkjNZkzGf7FzcacOIk1IfeC_zMPcFgoM1TPbLP0HIamR145LBCh_uXu7CDVeCuePtNlX06gt06HGMrWqnWc4XfzdTZAU5GJ7pwTwPgLIi6wnDfApjI0Pj46bHRZuYBVF-ZL-I2VDwvtfUNP4ss53a4_DCAWYkiLK8qoq3hY-UyfX3nDg7Uq0X2OOy28vKPujLGWq7Btib5hUVFQUir9c5G3mdVUvxJvd0P5r5zaGU8">
+</div>
+</div>
+<!-- Menu Item 3 -->
+<div class="obsidian-glass p-8 group relative overflow-hidden reveal-on-scroll active" style="transition-delay: 300ms;">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Smoked Negroni</h3>
+<span class="font-label-caps text-primary">$24</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-8">Sandalwood-smoked gin, vermouth, secret spiced bitters, crystal clear ice sphere.</p>
+<div class="flex gap-2">
+<span class="px-2 py-1 border border-secondary text-[10px] font-label-caps text-secondary uppercase">Artisanal</span>
+</div>
+<div class="absolute inset-0 bg-surface opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex items-center justify-center p-2">
+<img class="w-full h-full object-cover" data-alt="Exquisite orange cocktail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDie0TvAAaSnDEKdNAgsCD1EVW7bCDjX48EcYJObZrXiQF0MPJGox6MN6XavF98lYMmXirKNbht-vyHdujD9BM6dJb3bhXg3Zr3qeFQFAEy7dFa4WiycwnmQLiZDD0l02R41JCoJ9DWJcJPevhBGKC57q_oQz7-E0n0viwYrqb814YduTLhrWsZ5RqqUX6nPQ3XRUa2ibnRjFRfBusqBuGHNTub8gDSVVssngZqyQy7zf7vTJi_k1Hgx2otyiagj-c6SpF08-Thz8Q">
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery/Experience Bento -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-12 reveal-on-scroll active">
+<h2 class="font-display-lg text-headline-lg text-on-surface">The Experience</h2>
+<p class="font-body-lg text-on-surface-variant">Step into the mystery of VEDA.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-gutter h-[800px]">
+<div class="md:col-span-2 md:row-span-2 overflow-hidden relative group rounded-lg reveal-on-scroll parallax-layer active" id="gallery-1">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="Wide shot of The Jade Room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADvyA2bH7scXRtyp78aLQ_o-0opw4lEB3GDMXcctUUf850gaoQyygEVVKNoli0O3ZYuGSsFrLG93OgFihOq3Npp7NYj6jMBCxGYRoCQb8yd6rlqWX_1o1RQ9vQztVTj0LL5JiH13BeDzgcKHY8EtQfMKBPmulmSseKbGoIoy2w0LkbdC94WuVQushs2Muj3HYvT8f8gsk7Nqz633nVTmnc04BbdSYgYY_frR3To0eqOhiIo_RaflfxXq2IiydjFM0sQ8NY24dwBU0">
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent p-8 flex flex-col justify-end">
+<span class="font-label-caps text-secondary mb-2 tracking-widest">Exclusive Lounge</span>
+<h3 class="font-headline-lg text-on-surface">The Jade Room</h3>
+</div>
+</div>
+<div class="md:col-span-2 overflow-hidden relative group rounded-lg reveal-on-scroll parallax-layer active" id="gallery-2" style="transition-delay: 200ms;">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="Dramatic interior view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFqCMG8tbzbWMCnjnjKzcv1CJoWNNAnrno2vjIKWpNXG0MCq-BubC1mM7N6vfktWwmywCCefzncoHAtEYdd3INRFFrz1NcgiciUZTFywb7iAKg_aKVnV5bi8D63x6sGZciIQ2AHKiEY69sWELLw0BzpCxC-6G4v38RQMg80Y0_8UOwmAwjc-WaNxV93NjVtOhBLWnGLWVkbF71NAIfJ4byz826wkOCOPXUub5Eb9syYlhwjd4dGuPh4sxk3I8s1arnk89O8QmlE68">
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent p-8 flex flex-col justify-end">
+<span class="font-label-caps text-primary mb-2 tracking-widest">Cinematic Dining</span>
+<h3 class="font-headline-md text-on-surface">Main Hall Atmosphere</h3>
+</div>
+</div>
+<div class="md:col-span-1 overflow-hidden relative group rounded-lg reveal-on-scroll active" style="transition-delay: 300ms;">
+<div class="absolute inset-0 bg-primary/20 z-10 mix-blend-overlay"></div>
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="Artisanal mixology" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDo4KfzVBOYQl0VbyXB2iozGBi1YsGlj8hZP282IPUDV-dtsqE6j4UwRNk1OtLk_UCyjdWPS8xGH6s7gRy3HeNHGoJwhE9Hz9Ey4vC-MoeNXlQ6OADwYEpFupFaYhdyUw9ysGtlOw4v662Qng1Z8-lAdBqcIUxwO-GwQSk6SsfMzm1CugVpq-DcHD5QU7WzNRwPGL_y2acf1ZMp9ualj_RiyUVkKM0LIR2VJUAi76mSgRCoW4hsEMW79BSGsqxaEAaqT24R0GYdwBY">
+</div>
+<div class="md:col-span-1 overflow-hidden relative group border border-outline-variant/30 flex items-center justify-center p-8 bg-surface-container-high rounded-lg reveal-on-scroll active" style="transition-delay: 400ms;">
+<div class="text-center">
+<span class="material-symbols-outlined text-primary text-5xl mb-4 neon-glow-gold">music_note</span>
+<h4 class="font-label-caps text-on-surface mb-2 tracking-widest">CURATED BEATS</h4>
+<p class="text-xs text-on-surface-variant">Downtempo Electronica to High-Energy House</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Reservations & Locations -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="glass-dark p-12 md:p-20 relative overflow-hidden rounded-2xl border border-outline-variant/20 reveal-on-scroll active">
+<div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/10 to-transparent"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg mb-6">Secure Your Journey</h2>
+<p class="font-body-lg text-on-surface-variant mb-10">Select your destination and preferred time. Our tables are limited and curated for the ultimate sensory experience.</p>
+<div class="space-y-6">
+<div>
+<label class="font-label-caps text-on-surface-variant uppercase block mb-2 tracking-widest">Location</label>
+<select class="w-full bg-black/40 border-0 border-b border-primary p-4 font-body-md text-primary focus:ring-0 focus:border-secondary transition-all">
+<option class="bg-surface">VEDA LONDON - MAYFAIR</option>
+<option class="bg-surface">VEDA MUMBAI - BKC</option>
+<option class="bg-surface">VEDA NEW YORK - NOMAD</option>
+<option class="bg-surface">VEDA DUBAI - DIFC</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div>
+<label class="font-label-caps text-on-surface-variant uppercase block mb-2 tracking-widest">Date</label>
+<input class="w-full bg-black/40 border-0 border-b border-primary p-4 font-body-md text-primary focus:ring-0 focus:border-secondary transition-all" type="date">
+</div>
+<div>
+<label class="font-label-caps text-on-surface-variant uppercase block mb-2 tracking-widest">Guests</label>
+<input class="w-full bg-black/40 border-0 border-b border-primary p-4 font-body-md text-primary focus:ring-0 focus:border-secondary transition-all" placeholder="2" type="number">
+</div>
+</div>
+<button class="btn-primary-custom w-full py-5 font-label-caps uppercase text-primary text-body-md tracking-[0.2em]">Check Availability</button>
+</div>
+</div>
+<div class="hidden lg:block">
+<div class="aspect-square relative group">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 rounded-lg" data-alt="Sophisticated dish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3gqZlrutBgwyYnPapI86cC-VEMr1LwOsX79nL1ROyV1ZguKBQK6wgnSS0YNfTEaChAsmjjAK7C6ITOIJer9JmNzQSGeBQwm-fR0-7Qlsth2aY_CT6Oo8zRuBWQqHhui6JLz6plLwXEVbrJrCVohhACupFJsu0PxeLHWCMU2412xolOFTf3hDZMqw7ysS52a_naaaAoTyp0VzBpQuxlwscZga7_Vqi7J6MD48Kva5VNdnipDKS2iQ3e7DZvGW4pPLOos6sFSXH7H4">
+<div class="absolute -bottom-6 -right-6 glass-dark p-6 border border-outline-variant/30 text-right rounded-lg">
+<p class="font-label-caps text-primary uppercase text-xs tracking-widest">Table Lead Time</p>
+<p class="font-display-lg text-headline-lg text-on-surface">14 DAYS</p>
+<p class="text-[10px] text-on-surface-variant">Recommended advance booking</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-section-gap px-margin-desktop flex flex-col md:flex-row justify-between items-start glass-dark border-t border-outline-variant/10 mt-12">
+<div class="mb-10 md:mb-0 px-margin-mobile">
+<div class="font-display-lg text-headline-lg text-primary mb-6 neon-glow-gold">VEDA</div>
+<p class="font-body-md text-on-surface-variant max-w-sm mb-8">
+            Experience the future of Indian gastronomy. Fine dining by day, pulse-quickening lounge by night.
+        </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-on-surface hover:border-primary transition-colors neon-glow-emerald" href="#">
+<span class="material-symbols-outlined text-sm">public</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-on-surface hover:border-primary transition-colors neon-glow-emerald" href="#">
+<span class="material-symbols-outlined text-sm">alternate_email</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-on-surface hover:border-primary transition-colors neon-glow-emerald" href="#">
+<span class="material-symbols-outlined text-sm">call</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-20 px-margin-mobile">
+<div>
+<h4 class="font-label-caps text-on-surface uppercase mb-6 tracking-widest">Connect</h4>
+<ul class="space-y-4 font-body-md text-body-md">
+<li class=""><a class="text-on-surface-variant hover:text-secondary-fixed transition-colors" href="#">Press Kit</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-secondary-fixed transition-colors" href="#">Careers</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-secondary-fixed transition-colors" href="#">Contact</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-secondary-fixed transition-colors" href="#">Sustainability</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-on-surface uppercase mb-6 tracking-widest">Legal</h4>
+<ul class="space-y-4 font-body-md text-body-md">
+<li class=""><a class="text-on-surface-variant hover:text-secondary-fixed transition-colors" href="#">Privacy Policy</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-secondary-fixed transition-colors" href="#">Terms of Service</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-secondary-fixed transition-colors" href="#">Cookie Policy</a></li>
+</ul>
+</div>
+</div>
+<div class="w-full mt-20 pt-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between gap-4 px-margin-mobile">
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 VEDA GASTRONOMY. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-4 items-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">Designed for the senses</span>
+<div class="h-px w-8 bg-outline-variant"></div>
+</div>
+</div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Intersection Observer for Entrance Animations
+        const revealOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, revealOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+        // Parallax and Header Glassmorphism Logic
+        const nav = document.querySelector('nav');
+        const heroContent = document.getElementById('hero-content');
+        const gallery1 = document.getElementById('gallery-1');
+        const gallery2 = document.getElementById('gallery-2');
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+
+            // Header effect
+            if (scrolled > 50) {
+                nav.classList.add('glass');
+                nav.classList.remove('bg-transparent');
+            } else {
+                nav.classList.remove('glass');
+                nav.classList.add('bg-transparent');
+            }
+
+            // Hero Parallax
+            if (heroContent) {
+                heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+                heroContent.style.opacity = `${1 - scrolled / 700}`;
+            }
+
+            // Gallery Parallax (Subtle)
+            if (gallery1 && gallery1.getBoundingClientRect().top < window.innerHeight) {
+                 gallery1.style.transform = `translateY(${ (scrolled - gallery1.offsetTop) * 0.05 }px)`;
+            }
+            if (gallery2 && gallery2.getBoundingClientRect().top < window.innerHeight) {
+                 gallery2.style.transform = `translateY(${ (scrolled - gallery2.offsetTop) * 0.1 }px)`;
+            }
+        });
+    });
+</script>
+
+
+</body></html>
